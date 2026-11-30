@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexMoto | Bikers Hub</title>
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --bg-card: #181b21;
+      --bg-card-hover: #20242c;
+      --accent: #ff5500;
+      --accent-hover: #e04b00;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2f3a;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navigation */
+    header {
+      background-color: rgba(24, 27, 33, 0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-main);
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-main);
+      background-color: var(--bg-card-hover);
+    }
+
+    .nav-btn.active {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1100px;
+      width: 100%;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: transparent;
+    }
+
+    .btn-joined {
+      background-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-joined:hover {
+      background-color: #0d9668;
+    }
+
+    /* Grid Layouts */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      border-color: #3f4756;
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+
+    .badge-orange { background: rgba(255, 85, 0, 0.15); color: var(--accent); }
+    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .meta-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .meta-list li {
+      margin-bottom: 0.4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .meta-list strong {
+      color: var(--text-main);
+    }
+
+    /* Garage Maintenance Bar */
+    .progress-container {
+      margin: 1rem 0;
+    }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-muted);
+    }
+    .progress-bar {
+      height: 8px;
+      background-color: var(--bg-dark);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* Feed Posts */
+    .feed-container {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .post-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+
+    .post-box textarea {
+      width: 100%;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem;
+      color: var(--text-main);
+      resize: vertical;
+      min-height: 80px;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .post-box textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .post-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .author-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 1rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .action-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .action-btn:hover, .action-btn.liked {
+      color: var(--accent);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .modal h2 {
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 0.65rem;
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-main);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 650px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">🏍️ APEX<span>MOTO</span></div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('rides', this)">Group Rides</button>
+      <button class="nav-btn" onclick="switchTab('routes', this)">Top Routes</button>
+      <button class="nav-btn" onclick="switchTab('garage', this)">My Garage</button>
+      <button class="nav-btn" onclick="switchTab('feed', this)">Rider Feed</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- GROUP RIDES SECTION -->
+    <section id="rides" class="section active">
+      <div class="section-header">
+        <div>
+          <h1>Upcoming Group Rides</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">RSVP to local meetups or host your own run.</p>
+        </div>
+        <button class="btn" onclick="openModal('rideModal')">+ Host a Ride</button>
+      </div>
+      <div class="grid" id="ridesGrid"></div>
+    </section>
+
+    <!-- ROUTES SECTION -->
+    <section id="routes" class="section">
+      <div class="section-header">
+        <div>
+          <h1>Curated Riding Routes</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Community-verified twisties, scenic highways, and ADV trails.</p>
+        </div>
+      </div>
+      <div class="grid" id="routesGrid"></div>
+    </section>
+
+    <!-- MY GARAGE SECTION -->
+    <section id="garage" class="section">
+      <div class="section-header">
+        <div>
+          <h1>My Garage</h1>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">Track your bikes, odometer mileage, and service intervals.</p>
+        </div>
+        <button class="btn" onclick="openModal('bikeModal')">+ Add Bike</button>
+      </div>
+      <div class="grid" id="garageGrid"></div>
+    </section>
+
+    <!-- RIDER FEED SECTION -->
+    <section id="feed" class="section">
+      <div class="feed-container">
+        <div class="post-box">
+          <textarea id="newPostText" placeholder="Share road conditions, gear reviews, or ride photos..."></textarea>
+          <div style="display: flex; justify-content: flex-end;">
+            <button class="btn" onclick="createPost()">Post Update</button>
+          </div>
+        </div>
+        <div id="feedList" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOST RIDE MODAL -->
+  <div class="modal-overlay" id="rideModal">
+    <div class="modal">
+      <h2>Host a Group Ride</h2>
+      <div class="form-group">
+        <label>Ride Title</label>
+        <input type="text" id="rideTitle" placeholder="e.g., Sunday Canyon Run" />
+      </div>
+      <div class="form-group">
+        <label>Date & Time</label>
+        <input type="text" id="rideDate" placeholder="e.g., Sat, Dec 5 • 7:30 AM" />
+      </div>
+      <div class="form-group">
+        <label>Meetup Point</label>
+        <input type="text" id="rideMeetup" placeholder="e.g., Shell Station, Highway 9" />
+      </div>
+      <div class="form-group">
+        <label>Pace / Skill Level</label>
+        <select id="ridePace">
+          <option value="Chill / Beginner Friendly">Chill / Beginner Friendly</option>
+          <option value="Spirited / Intermediate">Spirited / Intermediate</option>
+          <option value="Fast / Track Pace">Fast / Track Pace</option>
+          <option value="Off-Road / ADV">Off-Road / ADV</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('rideModal')">Cancel</button>
+        <button class="btn" onclick="addRide()">Publish Ride</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD BIKE MODAL -->
+  <div class="modal-overlay" id="bikeModal">
+    <div class="modal">
+      <h2>Add Bike to Garage</h2>
+      <div class="form-group">
+        <label>Year, Make & Model</label>
+        <input type="text" id="bikeName" placeholder="e.g., 2024 Yamaha MT-09" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="bikeCategory">
+          <option value="Naked / Street">Naked / Street</option>
+          <option value="Supersport">Supersport</option>
+          <option value="Adventure / Dual-Sport">Adventure / Dual-Sport</option>
+          <option value="Cruiser">Cruiser</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Current Odometer (km)</label>
+        <input type="number" id="bikeOdo" placeholder="e.g., 4200" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeModal('bikeModal')">Cancel</button>
+        <button class="btn" onclick="addBike()">Save Bike</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ApexMoto Bikers Hub • Ride Safe, Keep the Rubber Side Down.
+  </footer>
+
+  <script>
+    // Initial App State
+    const state = {
+      rides: [
+        {
+          id: 1,
+          title: "Great Rift Valley Escarpment Run",
+          date: "Sunday • 6:30 AM",
+          meetup: "TotalEnergies Waiyaki Way",
+          pace: "Spirited / Intermediate",
+          riders: 14,
+          joined: false
+        },
+        {
+          id: 2,
+          title: "Aberdare Forest ADV Trail",
+          date: "Saturday • 7:00 AM",
+          meetup: "Ndakaini Dam Gate",
+          pace: "Off-Road / ADV",
+          riders: 8,
+          joined: true
+        },
+        {
+          id: 3,
+          title: "Night Coffee & Espresso Cruise",
+          date: "Friday • 8:30 PM",
+          meetup: "Artcaffe Oval, Westlands",
+          pace: "Chill / Beginner Friendly",
+          riders: 22,
+          joined: false
+        }
+      ],
+      routes: [
+        {
+          name: "Limuru – Mai Mahiu Twisties",
+          distance: "48 km",
+          difficulty: "Technical",
+          surface: "Smooth Tarmac",
+          desc: "Sweeping hairpin bends with dramatic escarpment views. Watch for heavy trucks on uphill sections."
+        },
+        {
+          name: "Magadi Road Desert Straight",
+          distance: "110 km",
+          difficulty: "Moderate",
+          surface: "Tarmac & Light Gravel",
+          desc: "Long, open stretches descending into the valley floor. Carry extra hydration and check tire pressures."
+        },
+        {
+          name: "Tigoni Tea Plantation Loop",
+          distance: "35 km",
+          difficulty: "Easy",
+          surface: "Paved Country Roads",
+          desc: "Cool, misty morning loop winding through lush green hills. Ideal for Sunday breakfast rides."
+        }
+      ],
+      garage: [
+        {
+          id: 101,
+          name: "2023 Triumph Street Triple 765 RS",
+          category: "Naked / Street",
+          odo: 6450,
+          serviceInterval: 10000
+        },
+        {
+          id: 102,
+          name: "2021 Yamaha Ténéré 700",
+          category: "Adventure / Dual-Sport",
+          odo: 14200,
+          serviceInterval: 15000
+        }
+      ],
+      posts: [
+        {
+          id: 1,
+          author: "Alex K.",
+          bike: "BMW S1000RR",
+          time: "2 hours ago",
+          content: "Heads up for anyone riding the Mai Mahiu road this morning — light gravel washout near the second viewpoint after last night's rain. Take it easy on entry!",
+          likes: 19,
+          liked: false
+        },
+        {
+          id: 2,
+          author: "Wanjiku M.",
+          bike: "Honda CB500X",
+          time: "5 hours ago",
+          content: "Just hit 20,000 km on the CB500X without a single mechanical hiccup. Best commuter and weekend tourer I've ever owned.",
+          likes: 34,
+          liked: true
+        }
+      ]
+    };
+
+    // Tab Navigation
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Render Rides
+    function renderRides() {
+      const grid = document.getElementById('ridesGrid');
+      grid.innerHTML = state.rides.map(ride => `
+        <div class="card">
+          <div>
+            <span class="badge badge-orange">${ride.pace}</span>
+            <h3>${ride.title}</h3>
+            <ul class="meta-list">
+              <li><span>When:</span> <strong>${ride.date}</strong></li>
+              <li><span>Meetup:</span> <strong>${ride.meetup}</strong></li>
+              <li><span>Confirmed Riders:</span> <strong>${ride.riders}</strong></li>
+            </ul>
+          </div>
+          <button class="btn ${ride.joined ? 'btn-joined' : ''}" onclick="toggleJoinRide(${ride.id})">
+            ${ride.joined ? '✓ Spot Reserved' : 'Join Ride'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleJoinRide(id) {
+      const ride = state.rides.find(r => r.id === id);
+      if (ride) {
+        ride.joined = !ride.joined;
+        ride.riders += ride.joined ? 1 : -1;
+        renderRides();
+      }
+    }
+
+    // Render Routes
+    function renderRoutes() {
+      const grid = document.getElementById('routesGrid');
+      grid.innerHTML = state.routes.map(route => `
+        <div class="card">
+          <div>
+            <span class="badge badge-blue">${route.difficulty} • ${route.distance}</span>
+            <h3>${route.name}</h3>
+            <p>${route.desc}</p>
+          </div>
+          <ul class="meta-list" style="margin-bottom:0;">
+            <li><span>Surface:</span> <strong>${route.surface}</strong></li>
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // Render Garage
+    function renderGarage() {
+      const grid = document.getElementById('garageGrid');
+      grid.innerHTML = state.garage.map(bike => {
+        const kmLeft = Math.max(0, bike.serviceInterval - bike.odo);
+        const pct = Math.min(100, Math.round((bike.odo / bike.serviceInterval) * 100));
+        return `
+          <div class="card">
+            <div>
+              <span class="badge badge-green">${bike.category}</span>
+              <h3>${bike.name}</h3>
+              <ul class="meta-list">
+                <li><span>Odometer:</span> <strong>${bike.odo.toLocaleString()} km</strong></li>
+                <li><span>Next Service:</span> <strong>${kmLeft.toLocaleString()} km remaining</strong></li>
+              </ul>
+              <div class="progress-container">
+                <div class="progress-label">
+                  <span>Service Interval</span>
+                  <span>${pct}%</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-outline" onclick="logTrip(${bike.id})">+ Log 100 km Ride</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function logTrip(id) {
+      const bike = state.garage.find(b => b.id === id);
+      if (bike) {
+        bike.odo += 100;
+        if (bike.odo >= bike.serviceInterval) {
+          bike.serviceInterval += 5000;
+        }
+        renderGarage();
+      }
+    }
+
+    // Render Feed
+    function renderFeed() {
+      const list = document.getElementById('feedList');
+      list.innerHTML = state.posts.map(post => `
+        <div class="post-box">
+          <div class="post-header">
+            <div class="author-info">
+              <div class="avatar">${post.author.charAt(0)}</div>
+              <div>
+                <div style="font-weight: 700;">${post.author}</div>
+                <div style="font-size: 0.8rem; color: var(--accent);">${post.bike}</div>
+              </div>
+            </div>
+            <span style="font-size: 0.8rem; color: var(--text-muted);">${post.time}</span>
+          </div>
+          <p style="line-height: 1.5; font-size: 0.95rem;">${post.content}</p>
+          <div class="post-actions">
+            <button class="action-btn ${post.liked ? 'liked' : ''}" onclick="toggleLike(${post.id})">
+              🔥 ${post.likes} Fist Bumps
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleLike(id) {
+      const post = state.posts.find(p => p.id === id);
+      if (post) {
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        renderFeed();
+      }
+    }
+
+    function createPost() {
+      const input = document.getElementById('newPostText');
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.posts.unshift({
+        id: Date.now(),
+        author: "You",
+        bike: state.garage[0] ? state.garage[0].name : "Street Rider",
+        time: "Just now",
+        content: text,
+        likes: 1,
+        liked: true
+      });
+      input.value = '';
+      renderFeed();
+    }
+
+    // Modal Controls
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function addRide() {
+      const title = document.getElementById('rideTitle').value.trim();
+      const date = document.getElementById('rideDate').value.trim();
+      const meetup = document.getElementById('rideMeetup').value.trim();
+      const pace = document.getElementById('ridePace').value;
+
+      if (!title || !date || !meetup) return alert("Please fill in all fields.");
+
+      state.rides.unshift({
+        id: Date.now(),
+        title,
+        date,
+        meetup,
+        pace,
+        riders: 1,
+        joined: true
+      });
+
+      document.getElementById('rideTitle').value = '';
+      document.getElementById('rideDate').value = '';
+      document.getElementById('rideMeetup').value = '';
+      closeModal('rideModal');
+      renderRides();
+    }
+
+    function addBike() {
+      const name = document.getElementById('bikeName').value.trim();
+      const category = document.getElementById('bikeCategory').value;
+      const odo = parseInt(document.getElementById('bikeOdo').value, 10) || 0;
+
+      if (!name) return alert("Please enter a bike model.");
+
+      state.garage.push({
+        id: Date.now(),
+        name,
+        category,
+        odo,
+        serviceInterval: odo + 5000
+      });
+
+      document.getElementById('bikeName').value = '';
+      document.getElementById('bikeOdo').value = '';
+      closeModal('bikeModal');
+      renderGarage();
+    }
+
+    // Initialize App
+    renderRides();
+    renderRoutes();
+    renderGarage();
+    renderFeed();
+  </script>
+</body>
+</html>
