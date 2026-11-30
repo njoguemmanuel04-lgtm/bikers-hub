@@ -6,14 +6,14 @@
   <title>ApexMoto | Bikers Hub</title>
   <style>
     :root {
-      --bg-dark: #0f1115;
-      --bg-card: #181b21;
-      --bg-card-hover: #20242c;
+      --bg-dark: #070a10;
+      --bg-card: rgba(18, 23, 33, 0.85);
+      --bg-card-hover: rgba(28, 35, 48, 0.95);
       --accent: #ff5500;
       --accent-hover: #e04b00;
       --text-main: #f3f4f6;
       --text-muted: #9ca3af;
-      --border: #2a2f3a;
+      --border: rgba(255, 255, 255, 0.12);
       --success: #10b981;
       --danger: #ef4444;
     }
@@ -26,7 +26,14 @@
     }
 
     body {
+      /* Updated dark carbon/asphalt gradient + atmospheric motorbike background */
       background-color: var(--bg-dark);
+      background-image: 
+        linear-gradient(to bottom, rgba(7, 10, 16, 0.82), rgba(7, 10, 16, 0.94)),
+        url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
@@ -35,7 +42,7 @@
 
     /* Navigation */
     header {
-      background-color: rgba(24, 27, 33, 0.95);
+      background-color: rgba(10, 14, 22, 0.9);
       border-bottom: 1px solid var(--border);
       padding: 1rem 2rem;
       display: flex;
@@ -44,7 +51,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
     }
 
     .logo {
@@ -80,12 +87,65 @@
 
     .nav-btn:hover {
       color: var(--text-main);
-      background-color: var(--bg-card-hover);
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     .nav-btn.active {
       background-color: var(--accent);
       color: #fff;
+    }
+
+    /* Hero Banner with Motorbike Picture */
+    .hero-banner {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      min-height: 230px;
+      display: flex;
+      align-items: flex-end;
+      background-image: 
+        linear-gradient(to top, rgba(7, 10, 16, 0.95) 10%, rgba(7, 10, 16, 0.35) 65%, rgba(7, 10, 16, 0.15) 100%),
+        url('https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=1400&q=85');
+      background-size: cover;
+      background-position: center 45%;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-content {
+      padding: 1.75rem;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-content h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-content p {
+      color: #d1d5db;
+      font-size: 0.95rem;
     }
 
     /* Main Container */
@@ -134,7 +194,7 @@
       border-radius: 6px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.1s;
       font-size: 0.9rem;
     }
 
@@ -142,8 +202,12 @@
       background-color: var(--accent-hover);
     }
 
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-outline {
-      background: transparent;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text-main);
     }
@@ -151,7 +215,7 @@
     .btn-outline:hover {
       border-color: var(--accent);
       color: var(--accent);
-      background: transparent;
+      background: rgba(255, 85, 0, 0.08);
     }
 
     .btn-joined {
@@ -170,21 +234,33 @@
       gap: 1.5rem;
     }
 
-    /* Cards */
+    /* Cards with Glassmorphism */
     .card {
       background-color: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
+      transition: transform 0.2s, border-color 0.2s, background-color 0.2s;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     }
 
     .card:hover {
-      border-color: #3f4756;
+      border-color: rgba(255, 85, 0, 0.5);
+      background-color: var(--bg-card-hover);
       transform: translateY(-2px);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
     }
 
     .badge {
@@ -198,9 +274,9 @@
       width: fit-content;
     }
 
-    .badge-orange { background: rgba(255, 85, 0, 0.15); color: var(--accent); }
-    .badge-green { background: rgba(16, 185, 129, 0.15); color: var(--success); }
-    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
+    .badge-orange { background: rgba(255, 85, 0, 0.2); color: #ff7733; }
+    .badge-green { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .badge-blue { background: rgba(59, 130, 246, 0.2); color: #60a5fa; }
 
     .card h3 {
       font-size: 1.25rem;
@@ -244,7 +320,7 @@
     }
     .progress-bar {
       height: 8px;
-      background-color: var(--bg-dark);
+      background-color: rgba(0, 0, 0, 0.5);
       border-radius: 4px;
       overflow: hidden;
     }
@@ -265,14 +341,15 @@
 
     .post-box {
       background-color: var(--bg-card);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.25rem;
     }
 
     .post-box textarea {
       width: 100%;
-      background-color: var(--bg-dark);
+      background-color: rgba(7, 10, 16, 0.75);
       border: 1px solid var(--border);
       border-radius: 6px;
       padding: 0.85rem;
@@ -340,7 +417,8 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.75);
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -353,9 +431,9 @@
     }
 
     .modal {
-      background: var(--bg-card);
+      background: #121721;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       padding: 1.75rem;
       width: 100%;
       max-width: 460px;
@@ -379,7 +457,7 @@
     .form-group input, .form-group select {
       width: 100%;
       padding: 0.65rem;
-      background: var(--bg-dark);
+      background: #070a10;
       border: 1px solid var(--border);
       border-radius: 6px;
       color: var(--text-main);
@@ -398,6 +476,7 @@
       color: var(--text-muted);
       font-size: 0.85rem;
       border-top: 1px solid var(--border);
+      background-color: rgba(10, 14, 22, 0.85);
       margin-top: 3rem;
     }
 
@@ -410,6 +489,9 @@
         width: 100%;
         justify-content: center;
         flex-wrap: wrap;
+      }
+      .hero-banner {
+        min-height: 200px;
       }
     }
   </style>
@@ -427,6 +509,18 @@
   </header>
 
   <main>
+    <!-- FEATURED MOTORBIKE HERO BANNER -->
+    <div class="hero-banner">
+      <div class="hero-content">
+        <div>
+          <span class="hero-tag">Ride Together • Ride Free</span>
+          <h2>Your Local Bikers Community</h2>
+          <p>Discover weekend twisties, RSVP to group runs, and manage your machines.</p>
+        </div>
+        <button class="btn" onclick="openModal('rideModal')">+ Host a Ride</button>
+      </div>
+    </div>
+
     <!-- GROUP RIDES SECTION -->
     <section id="rides" class="section active">
       <div class="section-header">
@@ -434,7 +528,6 @@
           <h1>Upcoming Group Rides</h1>
           <p style="color: var(--text-muted); font-size: 0.9rem;">RSVP to local meetups or host your own run.</p>
         </div>
-        <button class="btn" onclick="openModal('rideModal')">+ Host a Ride</button>
       </div>
       <div class="grid" id="ridesGrid"></div>
     </section>
@@ -601,14 +694,16 @@
           name: "2023 Triumph Street Triple 765 RS",
           category: "Naked / Street",
           odo: 6450,
-          serviceInterval: 10000
+          serviceInterval: 10000,
+          img: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=800&q=80"
         },
         {
           id: 102,
           name: "2021 Yamaha Ténéré 700",
           category: "Adventure / Dual-Sport",
           odo: 14200,
-          serviceInterval: 15000
+          serviceInterval: 15000,
+          img: "https://images.unsplash.com/photo-1609630875171-b1321377ee65?auto=format&fit=crop&w=800&q=80"
         }
       ],
       posts: [
@@ -697,6 +792,7 @@
         return `
           <div class="card">
             <div>
+              ${bike.img ? `<img src="${bike.img}" alt="${bike.name}" class="card-img" />` : ''}
               <span class="badge badge-green">${bike.category}</span>
               <h3>${bike.name}</h3>
               <ul class="meta-list">
@@ -828,7 +924,8 @@
         name,
         category,
         odo,
-        serviceInterval: odo + 5000
+        serviceInterval: odo + 5000,
+        img: "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80"
       });
 
       document.getElementById('bikeName').value = '';
